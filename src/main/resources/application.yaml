@@ -57,3 +57,8 @@ mail:
     expire-minutes: 15  # 验证码过期时间 15 min
     limit-expire-seconds: 60  # 发送过一次验证码后，在 60s 内不能再发送验证码，用于限流
     template-path: "templates/mail/verify-code.html"
+
+# 系统日志配置
+system:
+  log:
+    file: logs/app.log  # 管理端日志页面读取的日志文件（与 log4j2-spring.xml 输出路径一致）
