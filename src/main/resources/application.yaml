@@ -22,8 +22,8 @@ spring:
   mail:
     host: smtp.qq.com
     port: 465
-    username: your@qq.com
-    password: password
+    username: 1844560524@qq.com
+    password: cqbrrsrkqqgphfjd
     properties:
       mail:
         smtp:

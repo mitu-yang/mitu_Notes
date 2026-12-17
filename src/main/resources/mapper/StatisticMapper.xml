@@ -6,6 +6,13 @@
                                total_note_count, date)
         VALUES (#{loginCount}, #{registerCount}, #{totalRegisterCount}, #{noteCount}, #{submitNoteCount},
                 #{totalNoteCount}, #{date})
+        ON DUPLICATE KEY UPDATE
+            login_count = VALUES(login_count),
+            register_count = VALUES(register_count),
+            total_register_count = VALUES(total_register_count),
+            note_count = VALUES(note_count),
+            submit_note_count = VALUES(submit_note_count),
+            total_note_count = VALUES(total_note_count)
     </insert>
 
     <select id="countStatistic" resultType="integer">

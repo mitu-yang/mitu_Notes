@@ -242,7 +242,6 @@
         SELECT COUNT(DISTINCT author_id)
         FROM note
         WHERE DATE(created_at) = CURDATE()
-        GROUP BY author_id
     </select>
 
     <select id="getTotalNoteCount" resultType="integer">

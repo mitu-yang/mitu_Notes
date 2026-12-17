@@ -977,3 +977,706 @@ This generated password is for development use only. Your security configuration
 2026-12-17 20:11:08.093 [INFO ] [http-nio-8080-exec-2] [traceId=] org.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
 2026-12-17 20:11:08.240 [INFO ] [http-nio-8080-exec-1] [traceId=030d7614-4e08-4332-9ec3-0654d47de0ed] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
 2026-12-17 20:11:08.631 [INFO ] [http-nio-8080-exec-1] [traceId=030d7614-4e08-4332-9ec3-0654d47de0ed] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-17 20:45:13.582 [ERROR] [ScheduledTask-5] [traceId=82561899-3673-4d70-a456-8af72f2f7ff8] org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.mail.MailAuthenticationException: Authentication failed; nested exception is javax.mail.AuthenticationFailedException: 535 Login fail. Account is abnormal, service is not open, password is incorrect, login frequency limited, or system is busy. More information at https://help.mail.qq.com/detail/108/1023
+
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:440) ~[spring-context-support-5.3.31.jar:5.3.31]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:323) ~[spring-context-support-5.3.31.jar:5.3.31]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:312) ~[spring-context-support-5.3.31.jar:5.3.31]
+	at com.kama.notes.task.email.EmailTaskConsumer.resume(EmailTaskConsumer.java:59) ~[classes/:?]
+	at com.kama.notes.task.email.EmailTaskConsumer$$FastClassBySpringCGLIB$$efeea6a0.invoke(<generated>) ~[classes/:?]
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:792) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:762) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:762) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:762) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:707) ~[spring-aop-5.3.31.jar:5.3.31]
+	at com.kama.notes.task.email.EmailTaskConsumer$$EnhancerBySpringCGLIB$$25c0be84.resume(<generated>) ~[classes/:?]
+	at jdk.internal.reflect.GeneratedMethodAccessor30.invoke(Unknown Source) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:84) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54) ~[spring-context-5.3.31.jar:5.3.31]
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?]
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?]
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?]
+	at java.lang.Thread.run(Thread.java:840) ~[?:?]
+Caused by: javax.mail.AuthenticationFailedException: 535 Login fail. Account is abnormal, service is not open, password is incorrect, login frequency limited, or system is busy. More information at https://help.mail.qq.com/detail/108/1023
+
+	at com.sun.mail.smtp.SMTPTransport$Authenticator.authenticate(SMTPTransport.java:947) ~[jakarta.mail-1.6.7.jar:1.6.7]
+	at com.sun.mail.smtp.SMTPTransport.authenticate(SMTPTransport.java:858) ~[jakarta.mail-1.6.7.jar:1.6.7]
+	at com.sun.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:762) ~[jakarta.mail-1.6.7.jar:1.6.7]
+	at javax.mail.Service.connect(Service.java:342) ~[jakarta.mail-1.6.7.jar:1.6.7]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:518) ~[spring-context-support-5.3.31.jar:5.3.31]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:437) ~[spring-context-support-5.3.31.jar:5.3.31]
+	... 27 more
+2026-12-17 20:46:56.744 [ERROR] [ScheduledTask-5] [traceId=82561899-3673-4d70-a456-8af72f2f7ff8] org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.mail.MailAuthenticationException: Authentication failed; nested exception is javax.mail.AuthenticationFailedException: 535 Login fail. Account is abnormal, service is not open, password is incorrect, login frequency limited, or system is busy. More information at https://help.mail.qq.com/detail/108/1023
+
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:440) ~[spring-context-support-5.3.31.jar:5.3.31]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:323) ~[spring-context-support-5.3.31.jar:5.3.31]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:312) ~[spring-context-support-5.3.31.jar:5.3.31]
+	at com.kama.notes.task.email.EmailTaskConsumer.resume(EmailTaskConsumer.java:59) ~[classes/:?]
+	at com.kama.notes.task.email.EmailTaskConsumer$$FastClassBySpringCGLIB$$efeea6a0.invoke(<generated>) ~[classes/:?]
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:792) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:762) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:762) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:762) ~[spring-aop-5.3.31.jar:5.3.31]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:707) ~[spring-aop-5.3.31.jar:5.3.31]
+	at com.kama.notes.task.email.EmailTaskConsumer$$EnhancerBySpringCGLIB$$25c0be84.resume(<generated>) ~[classes/:?]
+	at jdk.internal.reflect.GeneratedMethodAccessor30.invoke(Unknown Source) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:84) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54) ~[spring-context-5.3.31.jar:5.3.31]
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?]
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?]
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?]
+	at java.lang.Thread.run(Thread.java:840) ~[?:?]
+Caused by: javax.mail.AuthenticationFailedException: 535 Login fail. Account is abnormal, service is not open, password is incorrect, login frequency limited, or system is busy. More information at https://help.mail.qq.com/detail/108/1023
+
+	at com.sun.mail.smtp.SMTPTransport$Authenticator.authenticate(SMTPTransport.java:947) ~[jakarta.mail-1.6.7.jar:1.6.7]
+	at com.sun.mail.smtp.SMTPTransport.authenticate(SMTPTransport.java:858) ~[jakarta.mail-1.6.7.jar:1.6.7]
+	at com.sun.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:762) ~[jakarta.mail-1.6.7.jar:1.6.7]
+	at javax.mail.Service.connect(Service.java:342) ~[jakarta.mail-1.6.7.jar:1.6.7]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:518) ~[spring-context-support-5.3.31.jar:5.3.31]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:437) ~[spring-context-support-5.3.31.jar:5.3.31]
+	... 27 more
+2026-12-17 20:50:45.518 [INFO ] [File Watcher] [traceId=] org.springframework.boot.devtools.autoconfigure.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-17 20:50:45.555 [INFO ] [Thread-7] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:50:45.555 [INFO ] [Thread-7] [traceId=] org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+2026-12-17 20:50:45.556 [INFO ] [Thread-7] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat-2].[localhost].[/] - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2026-12-17 20:50:45.559 [WARN ] [Thread-7] [traceId=] org.apache.catalina.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.21/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.21/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1679)
+ java.base@17.0.21/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+ java.base@17.0.21/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.21/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.21/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.21/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.21/java.lang.Thread.run(Thread.java:840)
+2026-12-17 20:50:45.559 [INFO ] [Thread-7] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:50:45.561 [INFO ] [Thread-7] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:50:45.688 [INFO ] [Thread-7] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-17 20:50:45.699 [INFO ] [Thread-7] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-17 20:50:46.190 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Starting NotesApplication using Java 17.0.21 on DESKTOP-AU4OPIF with PID 10012 (D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes started by 18445 in D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend)
+2026-12-17 20:50:46.191 [DEBUG] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-12-17 20:50:46.191 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - The following 1 profile is active: "dev"
+2026-12-17 20:50:46.587 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-17 20:50:46.588 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-17 20:50:46.645 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 57 ms. Found 0 Redis repository interfaces.
+2026-12-17 20:50:46.820 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-17 20:50:46.821 [INFO ] [restartedMain] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:50:46.821 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 20:50:46.821 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-12-17 20:50:46.941 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat-2].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 20:50:46.941 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 747 ms
+2026-12-17 20:50:47.973 [WARN ] [restartedMain] [traceId=60a3c9f9-6b15-4cfb-83eb-113cbf9b4664] org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 6e8f9086-2caf-4a15-8cba-0fd420a4ee5d
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-17 20:50:47.994 [INFO ] [restartedMain] [traceId=60a3c9f9-6b15-4cfb-83eb-113cbf9b4664] org.springframework.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7b3ba630, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5fd71113, org.springframework.security.web.context.SecurityContextPersistenceFilter@663a28f3, org.springframework.security.web.header.HeaderWriterFilter@5465ef6e, org.springframework.web.filter.CorsFilter@455854fe, org.springframework.security.web.authentication.logout.LogoutFilter@257222bc, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5900fea4, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@59a900aa, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@63a597a2, org.springframework.security.web.session.SessionManagementFilter@670dc518, org.springframework.security.web.access.ExceptionTranslationFilter@18c50082, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@67983877]
+2026-12-17 20:50:48.399 [INFO ] [restartedMain] [traceId=60a3c9f9-6b15-4cfb-83eb-113cbf9b4664] org.springframework.boot.devtools.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-17 20:50:48.413 [INFO ] [restartedMain] [traceId=60a3c9f9-6b15-4cfb-83eb-113cbf9b4664] org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:50:48.417 [INFO ] [restartedMain] [traceId=60a3c9f9-6b15-4cfb-83eb-113cbf9b4664] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-12-17 20:50:48.424 [INFO ] [restartedMain] [traceId=60a3c9f9-6b15-4cfb-83eb-113cbf9b4664] com.kama.notes.NotesApplication - Started NotesApplication in 2.319 seconds (JVM running for 2480.104)
+2026-12-17 20:50:48.425 [INFO ] [restartedMain] [traceId=60a3c9f9-6b15-4cfb-83eb-113cbf9b4664] org.springframework.boot.devtools.autoconfigure.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-12-17 21:03:08.396 [INFO ] [File Watcher] [traceId=] org.springframework.boot.devtools.autoconfigure.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-17 21:03:08.454 [INFO ] [Thread-17] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:03:08.454 [INFO ] [Thread-17] [traceId=] org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+2026-12-17 21:03:08.456 [INFO ] [Thread-17] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:03:08.457 [INFO ] [Thread-17] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:03:08.717 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Starting NotesApplication using Java 17.0.21 on DESKTOP-AU4OPIF with PID 10012 (D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes started by 18445 in D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend)
+2026-12-17 21:03:08.719 [DEBUG] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-12-17 21:03:08.719 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - The following 1 profile is active: "dev"
+2026-12-17 21:03:09.022 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-17 21:03:09.022 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-17 21:03:09.075 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 56 ms. Found 0 Redis repository interfaces.
+2026-12-17 21:03:09.260 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-17 21:03:09.260 [INFO ] [restartedMain] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:03:09.260 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 21:03:09.271 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-12-17 21:03:09.324 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat-2].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 21:03:09.324 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 603 ms
+2026-12-17 21:03:09.832 [WARN ] [restartedMain] [traceId=0aa838fb-3702-4621-b89f-c8b832a9b93f] org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: b47ed8ad-962f-4f80-a8d5-7f5925a04971
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-17 21:03:09.857 [INFO ] [restartedMain] [traceId=0aa838fb-3702-4621-b89f-c8b832a9b93f] org.springframework.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@2a521a1d, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@22c07557, org.springframework.security.web.context.SecurityContextPersistenceFilter@a5eee23, org.springframework.security.web.header.HeaderWriterFilter@4cf275fc, org.springframework.web.filter.CorsFilter@52cf2c53, org.springframework.security.web.authentication.logout.LogoutFilter@6c30f769, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@695d5f1f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@c335bd8, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@789c9eed, org.springframework.security.web.session.SessionManagementFilter@116e951b, org.springframework.security.web.access.ExceptionTranslationFilter@2bf2464d, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@97471a6]
+2026-12-17 21:03:10.145 [INFO ] [restartedMain] [traceId=0aa838fb-3702-4621-b89f-c8b832a9b93f] org.springframework.boot.devtools.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-17 21:03:10.157 [INFO ] [restartedMain] [traceId=0aa838fb-3702-4621-b89f-c8b832a9b93f] org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:03:10.161 [INFO ] [restartedMain] [traceId=0aa838fb-3702-4621-b89f-c8b832a9b93f] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-12-17 21:03:10.167 [INFO ] [restartedMain] [traceId=0aa838fb-3702-4621-b89f-c8b832a9b93f] com.kama.notes.NotesApplication - Started NotesApplication in 1.503 seconds (JVM running for 3221.848)
+2026-12-17 21:03:10.168 [INFO ] [restartedMain] [traceId=0aa838fb-3702-4621-b89f-c8b832a9b93f] org.springframework.boot.devtools.autoconfigure.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-12-17 21:03:48.503 [INFO ] [background-preinit] [traceId=] org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.4.Final
+2026-12-17 21:03:48.525 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Starting NotesApplication using Java 17.0.21 on DESKTOP-AU4OPIF with PID 46332 (D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes started by 18445 in D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend)
+2026-12-17 21:03:48.527 [DEBUG] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-12-17 21:03:48.527 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - The following 1 profile is active: "dev"
+2026-12-17 21:03:48.556 [INFO ] [restartedMain] [traceId=] org.springframework.boot.devtools.restart.ChangeableUrls - The Class-Path manifest attribute in C:\Users\18445\.m2\repository\org\glassfish\jaxb\jaxb-runtime\2.3.2\jaxb-runtime-2.3.2.jar referenced one or more files that do not exist: file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/jakarta.xml.bind-api-2.3.2.jar,file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/txw2-2.3.2.jar,file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/istack-commons-runtime-3.0.8.jar,file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/stax-ex-1.8.1.jar,file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/FastInfoset-1.2.16.jar,file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/jakarta.activation-api-1.2.1.jar
+2026-12-17 21:03:48.556 [INFO ] [restartedMain] [traceId=] org.springframework.boot.devtools.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-17 21:03:48.556 [INFO ] [restartedMain] [traceId=] org.springframework.boot.devtools.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-17 21:03:49.041 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-17 21:03:49.043 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-17 21:03:49.077 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 25 ms. Found 0 Redis repository interfaces.
+2026-12-17 21:03:49.638 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-17 21:03:49.644 [INFO ] [restartedMain] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:03:49.645 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 21:03:49.645 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-12-17 21:03:49.740 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 21:03:49.740 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1184 ms
+2026-12-17 21:03:50.443 [WARN ] [restartedMain] [traceId=00889057-c4b0-418b-a0b0-d32bf473b8c5] org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: bd2251ef-0452-4726-a43a-8abbf65853b0
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-17 21:03:50.519 [INFO ] [restartedMain] [traceId=00889057-c4b0-418b-a0b0-d32bf473b8c5] org.springframework.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5199fd59, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@590beb6e, org.springframework.security.web.context.SecurityContextPersistenceFilter@431ed4b, org.springframework.security.web.header.HeaderWriterFilter@5ce253a6, org.springframework.web.filter.CorsFilter@1e2bd553, org.springframework.security.web.authentication.logout.LogoutFilter@7a866143, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@666c40b9, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@43dede27, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2783b0c7, org.springframework.security.web.session.SessionManagementFilter@3f9de105, org.springframework.security.web.access.ExceptionTranslationFilter@42e8f313, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@6588e5ae]
+2026-12-17 21:03:50.902 [INFO ] [restartedMain] [traceId=00889057-c4b0-418b-a0b0-d32bf473b8c5] org.springframework.boot.devtools.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-17 21:03:50.913 [INFO ] [restartedMain] [traceId=00889057-c4b0-418b-a0b0-d32bf473b8c5] org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:03:50.930 [INFO ] [restartedMain] [traceId=00889057-c4b0-418b-a0b0-d32bf473b8c5] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-12-17 21:03:50.940 [INFO ] [restartedMain] [traceId=00889057-c4b0-418b-a0b0-d32bf473b8c5] com.kama.notes.NotesApplication - Started NotesApplication in 2.69 seconds (JVM running for 3.386)
+2026-12-17 21:05:00.474 [INFO ] [http-nio-8080-exec-2] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-17 21:05:00.474 [INFO ] [http-nio-8080-exec-2] [traceId=] org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-17 21:05:00.476 [INFO ] [http-nio-8080-exec-2] [traceId=] org.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-12-17 21:05:37.807 [INFO ] [http-nio-8080-exec-4] [traceId=573cfdb4-944f-437f-b4c0-360818dd4d17] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-17 21:05:37.988 [INFO ] [http-nio-8080-exec-4] [traceId=573cfdb4-944f-437f-b4c0-360818dd4d17] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-17 21:22:32.810 [WARN ] [http-nio-8080-exec-5] [traceId=e35da844-9083-4dc6-afac-2c7ee7968d17] org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - Resolved [java.lang.NullPointerException: Cannot invoke "com.kama.notes.model.vo.question.BaseQuestionVO.getQuestionId()" because the return value of "com.kama.notes.model.vo.questionListItem.QuestionListItemVO.getQuestion()" is null]
+2026-12-17 21:22:33.595 [WARN ] [http-nio-8080-exec-6] [traceId=ab86d420-e1da-465d-8434-4d21fcd6cd59] org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - Resolved [java.lang.NullPointerException: Cannot invoke "com.kama.notes.model.vo.question.BaseQuestionVO.getQuestionId()" because the return value of "com.kama.notes.model.vo.questionListItem.QuestionListItemVO.getQuestion()" is null]
+2026-12-17 21:24:39.965 [WARN ] [http-nio-8080-exec-3] [traceId=e744cfba-cbb4-4213-a76c-6aab95ab1be9] org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - Resolved [java.lang.NullPointerException: Cannot invoke "com.kama.notes.model.vo.question.BaseQuestionVO.getQuestionId()" because the return value of "com.kama.notes.model.vo.questionListItem.QuestionListItemVO.getQuestion()" is null]
+2026-12-17 21:24:41.104 [WARN ] [http-nio-8080-exec-4] [traceId=aaae6e8d-4e9b-4a07-8b3e-4292acc1a66e] org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - Resolved [java.lang.NullPointerException: Cannot invoke "com.kama.notes.model.vo.question.BaseQuestionVO.getQuestionId()" because the return value of "com.kama.notes.model.vo.questionListItem.QuestionListItemVO.getQuestion()" is null]
+2026-12-17 21:29:16.775 [INFO ] [File Watcher] [traceId=] org.springframework.boot.devtools.autoconfigure.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 195 class path changes (0 additions, 193 deletions, 2 modifications)
+2026-12-17 21:29:16.820 [INFO ] [Thread-5] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:29:16.820 [INFO ] [Thread-5] [traceId=] org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+2026-12-17 21:29:16.822 [INFO ] [Thread-5] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2026-12-17 21:29:16.824 [WARN ] [Thread-5] [traceId=] org.apache.catalina.loader.WebappClassLoaderBase - The web application [ROOT] appears to have started a thread named [HikariPool-1 housekeeper] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.base@17.0.21/jdk.internal.misc.Unsafe.park(Native Method)
+ java.base@17.0.21/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+ java.base@17.0.21/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1679)
+ java.base@17.0.21/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+ java.base@17.0.21/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+ java.base@17.0.21/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1062)
+ java.base@17.0.21/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1122)
+ java.base@17.0.21/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+ java.base@17.0.21/java.lang.Thread.run(Thread.java:840)
+2026-12-17 21:29:16.825 [INFO ] [Thread-5] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:29:16.827 [INFO ] [Thread-5] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:29:16.978 [INFO ] [Thread-5] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-17 21:29:16.984 [INFO ] [Thread-5] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-17 21:29:17.170 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Starting NotesApplication using Java 17.0.21 on DESKTOP-AU4OPIF with PID 46332 (D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes started by 18445 in D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend)
+2026-12-17 21:29:17.172 [DEBUG] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-12-17 21:29:17.172 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - The following 1 profile is active: "dev"
+2026-12-17 21:29:17.470 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-17 21:29:17.470 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-17 21:29:17.500 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 28 ms. Found 0 Redis repository interfaces.
+2026-12-17 21:29:17.594 [WARN ] [restartedMain] [traceId=] org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.kama.notes]' package. Please check your configuration.
+2026-12-17 21:29:17.696 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-17 21:29:17.697 [INFO ] [restartedMain] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:29:17.697 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 21:29:17.698 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-12-17 21:29:17.834 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 21:29:17.834 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 659 ms
+2026-12-17 21:29:18.018 [WARN ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'sqlSessionFactory' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'. Cause: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+2026-12-17 21:29:18.019 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+2026-12-17 21:29:18.027 [INFO ] [restartedMain] [traceId=] org.springframework.boot.autoconfigure.logging.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2026-12-17 21:29:18.047 [ERROR] [restartedMain] [traceId=] org.springframework.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'sqlSessionFactory' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'. Cause: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:633) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1352) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1195) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:582) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:955) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:929) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289) ~[spring-boot-2.7.18.jar:2.7.18]
+	at com.kama.notes.NotesApplication.main(NotesApplication.java:18) ~[classes/:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50) ~[spring-boot-devtools-2.7.18.jar:2.7.18]
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'. Cause: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:185) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+Caused by: org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'. Cause: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:613) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:179) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2.CGLIB$sqlSessionFactory$2(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2$$FastClassBySpringCGLIB$$151eade2.invoke(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2.sqlSessionFactory(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+Caused by: org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'. Cause: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:123) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.parse(XMLMapperBuilder.java:95) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:611) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:179) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2.CGLIB$sqlSessionFactory$2(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2$$FastClassBySpringCGLIB$$151eade2.invoke(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2.sqlSessionFactory(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+Caused by: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.apache.ibatis.builder.BaseBuilder.resolveClass(BaseBuilder.java:118) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLStatementBuilder.parseStatementNode(XMLStatementBuilder.java:76) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:138) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:131) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:121) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.parse(XMLMapperBuilder.java:95) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:611) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:179) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2.CGLIB$sqlSessionFactory$2(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2$$FastClassBySpringCGLIB$$151eade2.invoke(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2.sqlSessionFactory(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+Caused by: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.apache.ibatis.type.TypeAliasRegistry.resolveAlias(TypeAliasRegistry.java:120) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.BaseBuilder.resolveAlias(BaseBuilder.java:149) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.BaseBuilder.resolveClass(BaseBuilder.java:116) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLStatementBuilder.parseStatementNode(XMLStatementBuilder.java:76) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:138) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:131) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:121) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.parse(XMLMapperBuilder.java:95) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:611) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:179) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2.CGLIB$sqlSessionFactory$2(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2$$FastClassBySpringCGLIB$$151eade2.invoke(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2.sqlSessionFactory(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+Caused by: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.apache.ibatis.io.ClassLoaderWrapper.classForName(ClassLoaderWrapper.java:196) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.io.ClassLoaderWrapper.classForName(ClassLoaderWrapper.java:89) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.io.Resources.classForName(Resources.java:261) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.type.TypeAliasRegistry.resolveAlias(TypeAliasRegistry.java:116) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.BaseBuilder.resolveAlias(BaseBuilder.java:149) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.BaseBuilder.resolveClass(BaseBuilder.java:116) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLStatementBuilder.parseStatementNode(XMLStatementBuilder.java:76) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:138) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:131) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:121) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.parse(XMLMapperBuilder.java:95) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:611) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:179) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2.CGLIB$sqlSessionFactory$2(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2$$FastClassBySpringCGLIB$$151eade2.invoke(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$a80d93c2.sqlSessionFactory(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+2026-12-17 21:29:21.934 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Starting NotesApplication using Java 17.0.21 on DESKTOP-AU4OPIF with PID 46332 (D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes started by 18445 in D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend)
+2026-12-17 21:29:21.935 [DEBUG] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-12-17 21:29:21.935 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - The following 1 profile is active: "dev"
+2026-12-17 21:29:22.330 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-17 21:29:22.330 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-17 21:29:22.386 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 55 ms. Found 0 Redis repository interfaces.
+2026-12-17 21:29:22.557 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-17 21:29:22.558 [INFO ] [restartedMain] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:29:22.558 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 21:29:22.559 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-12-17 21:29:22.664 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 21:29:22.664 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 727 ms
+2026-12-17 21:29:23.259 [WARN ] [restartedMain] [traceId=226a6d8b-ec64-4d0a-a277-8ce11a980a1a] org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: b2a4e3b4-46a7-4c37-b2b1-4faa38bff35d
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-17 21:29:23.291 [INFO ] [restartedMain] [traceId=226a6d8b-ec64-4d0a-a277-8ce11a980a1a] org.springframework.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@882ecf9, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@a751c74, org.springframework.security.web.context.SecurityContextPersistenceFilter@3af02cbe, org.springframework.security.web.header.HeaderWriterFilter@57a0f9dc, org.springframework.web.filter.CorsFilter@14263574, org.springframework.security.web.authentication.logout.LogoutFilter@1717a4aa, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@c30225, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@45676e2e, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2bbe798b, org.springframework.security.web.session.SessionManagementFilter@579c7392, org.springframework.security.web.access.ExceptionTranslationFilter@52a411da, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@446f6902]
+2026-12-17 21:29:23.620 [INFO ] [restartedMain] [traceId=226a6d8b-ec64-4d0a-a277-8ce11a980a1a] org.springframework.boot.devtools.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-17 21:29:23.636 [INFO ] [restartedMain] [traceId=226a6d8b-ec64-4d0a-a277-8ce11a980a1a] org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:29:23.643 [INFO ] [restartedMain] [traceId=226a6d8b-ec64-4d0a-a277-8ce11a980a1a] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-12-17 21:29:23.649 [INFO ] [restartedMain] [traceId=226a6d8b-ec64-4d0a-a277-8ce11a980a1a] com.kama.notes.NotesApplication - Started NotesApplication in 1.785 seconds (JVM running for 1536.095)
+2026-12-17 21:29:23.653 [INFO ] [restartedMain] [traceId=226a6d8b-ec64-4d0a-a277-8ce11a980a1a] org.springframework.boot.devtools.autoconfigure.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-12-17 21:29:23.657 [INFO ] [restartedMain] [traceId=226a6d8b-ec64-4d0a-a277-8ce11a980a1a] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+2026-12-17 21:29:23.677 [INFO ] [restartedMain] [traceId=226a6d8b-ec64-4d0a-a277-8ce11a980a1a] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+2026-12-17 21:29:23.720 [INFO ] [restartedMain] [traceId=226a6d8b-ec64-4d0a-a277-8ce11a980a1a] com.kama.notes.task.statistic.DailyStatistics - [定时任务]统计每日数据, 插入数据成功, statistic=Statistic(id=null, loginCount=2, registerCount=2, totalRegisterCount=107, noteCount=1, submitNoteCount=1, totalNoteCount=204, date=2026-12-17)
+2026-12-17 21:29:26.118 [INFO ] [http-nio-8080-exec-1] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat-1].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-17 21:29:26.118 [INFO ] [http-nio-8080-exec-1] [traceId=] org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-17 21:29:26.120 [INFO ] [http-nio-8080-exec-1] [traceId=] org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-12-17 21:43:18.609 [INFO ] [SpringApplicationShutdownHook] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+2026-12-17 21:43:18.615 [INFO ] [SpringApplicationShutdownHook] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+2026-12-17 21:45:00.575 [INFO ] [background-preinit] [traceId=] org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.4.Final
+2026-12-17 21:45:00.599 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Starting NotesApplication using Java 17.0.21 on DESKTOP-AU4OPIF with PID 51748 (D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes started by 18445 in D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend)
+2026-12-17 21:45:00.600 [DEBUG] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-12-17 21:45:00.601 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - The following 1 profile is active: "dev"
+2026-12-17 21:45:00.629 [INFO ] [restartedMain] [traceId=] org.springframework.boot.devtools.restart.ChangeableUrls - The Class-Path manifest attribute in C:\Users\18445\.m2\repository\org\glassfish\jaxb\jaxb-runtime\2.3.2\jaxb-runtime-2.3.2.jar referenced one or more files that do not exist: file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/jakarta.xml.bind-api-2.3.2.jar,file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/txw2-2.3.2.jar,file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/istack-commons-runtime-3.0.8.jar,file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/stax-ex-1.8.1.jar,file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/FastInfoset-1.2.16.jar,file:/C:/Users/18445/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.2/jakarta.activation-api-1.2.1.jar
+2026-12-17 21:45:00.630 [INFO ] [restartedMain] [traceId=] org.springframework.boot.devtools.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-17 21:45:00.630 [INFO ] [restartedMain] [traceId=] org.springframework.boot.devtools.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-17 21:45:01.153 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-17 21:45:01.155 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-17 21:45:01.195 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 27 ms. Found 0 Redis repository interfaces.
+2026-12-17 21:45:01.794 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-17 21:45:01.802 [INFO ] [restartedMain] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:45:01.803 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 21:45:01.804 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-12-17 21:45:01.910 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 21:45:01.910 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1280 ms
+2026-12-17 21:45:02.938 [WARN ] [restartedMain] [traceId=161a1538-82b4-499f-a6b1-7f1884cf3e66] org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 6e34924a-054f-4819-a008-37beae97208f
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-17 21:45:03.095 [INFO ] [restartedMain] [traceId=161a1538-82b4-499f-a6b1-7f1884cf3e66] org.springframework.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@22e215a6, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@61968afb, org.springframework.security.web.context.SecurityContextPersistenceFilter@6942b2d8, org.springframework.security.web.header.HeaderWriterFilter@54628f5d, org.springframework.web.filter.CorsFilter@15c93e0e, org.springframework.security.web.authentication.logout.LogoutFilter@4f7d3572, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@68bd848a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@19ce878d, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1d05bd9c, org.springframework.security.web.session.SessionManagementFilter@34c1746, org.springframework.security.web.access.ExceptionTranslationFilter@4ed68a9e, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@d2dd7b8]
+2026-12-17 21:45:03.939 [INFO ] [restartedMain] [traceId=161a1538-82b4-499f-a6b1-7f1884cf3e66] org.springframework.boot.devtools.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-17 21:45:03.978 [INFO ] [restartedMain] [traceId=161a1538-82b4-499f-a6b1-7f1884cf3e66] org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 21:45:04.010 [INFO ] [restartedMain] [traceId=161a1538-82b4-499f-a6b1-7f1884cf3e66] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-12-17 21:45:04.031 [INFO ] [restartedMain] [traceId=161a1538-82b4-499f-a6b1-7f1884cf3e66] com.kama.notes.NotesApplication - Started NotesApplication in 3.708 seconds (JVM running for 4.38)
+2026-12-17 21:45:04.066 [INFO ] [restartedMain] [traceId=161a1538-82b4-499f-a6b1-7f1884cf3e66] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-17 21:45:04.121 [INFO ] [http-nio-8080-exec-1] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-17 21:45:04.121 [INFO ] [http-nio-8080-exec-1] [traceId=] org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-17 21:45:04.121 [INFO ] [http-nio-8080-exec-1] [traceId=] org.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-12-17 21:45:04.653 [INFO ] [restartedMain] [traceId=161a1538-82b4-499f-a6b1-7f1884cf3e66] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-17 21:45:04.851 [INFO ] [restartedMain] [traceId=161a1538-82b4-499f-a6b1-7f1884cf3e66] com.kama.notes.task.statistic.DailyStatistics - [定时任务]统计每日数据, 插入数据成功, statistic=Statistic(id=null, loginCount=2, registerCount=2, totalRegisterCount=107, noteCount=1, submitNoteCount=1, totalNoteCount=204, date=2026-12-17)
+2026-12-17 22:00:00.043 [INFO ] [ScheduledTask-7] [traceId=808f0ddc-7e58-4636-b296-16f241aa4dea] com.kama.notes.task.statistic.DailyStatistics - [定时任务]统计每日数据, 插入数据成功, statistic=Statistic(id=null, loginCount=2, registerCount=2, totalRegisterCount=107, noteCount=1, submitNoteCount=1, totalNoteCount=204, date=2026-12-17)
+2026-12-17 22:00:08.484 [INFO ] [File Watcher] [traceId=] org.springframework.boot.devtools.autoconfigure.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 2 class path changes (0 additions, 1 deletion, 1 modification)
+2026-12-17 22:00:08.533 [INFO ] [Thread-5] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:00:08.533 [INFO ] [Thread-5] [traceId=] org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+2026-12-17 22:00:08.533 [INFO ] [Thread-5] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2026-12-17 22:00:08.543 [INFO ] [Thread-5] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:00:08.543 [INFO ] [Thread-5] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:00:08.676 [INFO ] [Thread-5] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-17 22:00:08.685 [INFO ] [Thread-5] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-17 22:00:08.843 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Starting NotesApplication using Java 17.0.21 on DESKTOP-AU4OPIF with PID 51748 (D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes started by 18445 in D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend)
+2026-12-17 22:00:08.843 [DEBUG] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-12-17 22:00:08.843 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - The following 1 profile is active: "dev"
+2026-12-17 22:00:09.264 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-17 22:00:09.264 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-17 22:00:09.317 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 52 ms. Found 0 Redis repository interfaces.
+2026-12-17 22:00:09.518 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-17 22:00:09.519 [INFO ] [restartedMain] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:00:09.520 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 22:00:09.520 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-12-17 22:00:09.603 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 22:00:09.603 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 755 ms
+2026-12-17 22:00:10.246 [WARN ] [restartedMain] [traceId=0867dc0d-8453-4932-abe5-86f252fdf689] org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: c365cc98-389e-4d0c-84ae-df478ef45065
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-17 22:00:10.291 [INFO ] [restartedMain] [traceId=0867dc0d-8453-4932-abe5-86f252fdf689] org.springframework.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4524bc3f, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7e1c1cdd, org.springframework.security.web.context.SecurityContextPersistenceFilter@40d7e837, org.springframework.security.web.header.HeaderWriterFilter@204a0aac, org.springframework.web.filter.CorsFilter@4a3bc4, org.springframework.security.web.authentication.logout.LogoutFilter@57d67049, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2a76323d, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@4bf8bab, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7eac7b1e, org.springframework.security.web.session.SessionManagementFilter@304efac0, org.springframework.security.web.access.ExceptionTranslationFilter@50c88f69, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@1a9c909b]
+2026-12-17 22:00:11.152 [INFO ] [restartedMain] [traceId=0867dc0d-8453-4932-abe5-86f252fdf689] org.springframework.boot.devtools.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-17 22:00:11.162 [INFO ] [restartedMain] [traceId=0867dc0d-8453-4932-abe5-86f252fdf689] org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:00:11.168 [INFO ] [restartedMain] [traceId=0867dc0d-8453-4932-abe5-86f252fdf689] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-12-17 22:00:11.173 [INFO ] [restartedMain] [traceId=0867dc0d-8453-4932-abe5-86f252fdf689] com.kama.notes.NotesApplication - Started NotesApplication in 2.406 seconds (JVM running for 911.524)
+2026-12-17 22:00:11.173 [INFO ] [restartedMain] [traceId=0867dc0d-8453-4932-abe5-86f252fdf689] org.springframework.boot.devtools.autoconfigure.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-12-17 22:00:11.178 [INFO ] [restartedMain] [traceId=0867dc0d-8453-4932-abe5-86f252fdf689] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+2026-12-17 22:00:11.194 [INFO ] [restartedMain] [traceId=0867dc0d-8453-4932-abe5-86f252fdf689] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+2026-12-17 22:00:11.242 [INFO ] [restartedMain] [traceId=0867dc0d-8453-4932-abe5-86f252fdf689] com.kama.notes.task.statistic.DailyStatistics - [定时任务]统计每日数据, 插入数据成功, statistic=Statistic(id=null, loginCount=2, registerCount=2, totalRegisterCount=107, noteCount=1, submitNoteCount=1, totalNoteCount=204, date=2026-12-17)
+2026-12-17 22:00:12.874 [INFO ] [File Watcher] [traceId=] org.springframework.boot.devtools.autoconfigure.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2026-12-17 22:00:12.924 [INFO ] [Thread-7] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:00:12.924 [INFO ] [Thread-7] [traceId=] org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+2026-12-17 22:00:12.924 [INFO ] [Thread-7] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:00:12.935 [INFO ] [Thread-7] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:00:13.052 [INFO ] [Thread-7] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+2026-12-17 22:00:13.057 [INFO ] [Thread-7] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+2026-12-17 22:00:13.219 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Starting NotesApplication using Java 17.0.21 on DESKTOP-AU4OPIF with PID 51748 (D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes started by 18445 in D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend)
+2026-12-17 22:00:13.219 [DEBUG] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-12-17 22:00:13.219 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - The following 1 profile is active: "dev"
+2026-12-17 22:00:13.555 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-17 22:00:13.555 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-17 22:00:13.608 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 53 ms. Found 0 Redis repository interfaces.
+2026-12-17 22:00:13.781 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-17 22:00:13.781 [INFO ] [restartedMain] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:00:13.781 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 22:00:13.781 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-12-17 22:00:13.905 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 22:00:13.907 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 682 ms
+2026-12-17 22:00:14.463 [WARN ] [restartedMain] [traceId=c8eb5dba-6955-4435-b607-f862fb1cda15] org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 50829921-d3d7-4065-b829-88704c017beb
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-17 22:00:14.492 [INFO ] [restartedMain] [traceId=c8eb5dba-6955-4435-b607-f862fb1cda15] org.springframework.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7a91fc33, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@6b157f82, org.springframework.security.web.context.SecurityContextPersistenceFilter@20066bc4, org.springframework.security.web.header.HeaderWriterFilter@be4379c, org.springframework.web.filter.CorsFilter@5e13c294, org.springframework.security.web.authentication.logout.LogoutFilter@4381bcde, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5b3de28d, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@32a45ae9, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@45bf49da, org.springframework.security.web.session.SessionManagementFilter@3a7cfabc, org.springframework.security.web.access.ExceptionTranslationFilter@4de8f89b, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@6cceff2b]
+2026-12-17 22:00:14.806 [INFO ] [restartedMain] [traceId=c8eb5dba-6955-4435-b607-f862fb1cda15] org.springframework.boot.devtools.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-17 22:00:14.816 [INFO ] [restartedMain] [traceId=c8eb5dba-6955-4435-b607-f862fb1cda15] org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:00:14.822 [INFO ] [restartedMain] [traceId=c8eb5dba-6955-4435-b607-f862fb1cda15] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-12-17 22:00:14.828 [INFO ] [restartedMain] [traceId=c8eb5dba-6955-4435-b607-f862fb1cda15] com.kama.notes.NotesApplication - Started NotesApplication in 1.707 seconds (JVM running for 915.178)
+2026-12-17 22:00:14.830 [INFO ] [restartedMain] [traceId=c8eb5dba-6955-4435-b607-f862fb1cda15] org.springframework.boot.devtools.autoconfigure.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-12-17 22:00:14.832 [INFO ] [restartedMain] [traceId=c8eb5dba-6955-4435-b607-f862fb1cda15] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+2026-12-17 22:00:14.846 [INFO ] [restartedMain] [traceId=c8eb5dba-6955-4435-b607-f862fb1cda15] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+2026-12-17 22:00:14.889 [INFO ] [restartedMain] [traceId=c8eb5dba-6955-4435-b607-f862fb1cda15] com.kama.notes.task.statistic.DailyStatistics - [定时任务]统计每日数据, 插入数据成功, statistic=Statistic(id=null, loginCount=2, registerCount=2, totalRegisterCount=107, noteCount=1, submitNoteCount=1, totalNoteCount=204, date=2026-12-17)
+2026-12-17 22:00:21.059 [INFO ] [http-nio-8080-exec-1] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-17 22:00:21.061 [INFO ] [http-nio-8080-exec-1] [traceId=] org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-17 22:00:21.061 [INFO ] [http-nio-8080-exec-1] [traceId=] org.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-12-17 22:10:01.424 [INFO ] [File Watcher] [traceId=] org.springframework.boot.devtools.autoconfigure.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 193 class path changes (0 additions, 193 deletions, 0 modifications)
+2026-12-17 22:10:01.464 [INFO ] [Thread-11] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:10:01.465 [INFO ] [Thread-11] [traceId=] org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+2026-12-17 22:10:01.465 [INFO ] [Thread-11] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2026-12-17 22:10:01.493 [INFO ] [Thread-11] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:10:01.495 [INFO ] [Thread-11] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:10:01.606 [INFO ] [Thread-11] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+2026-12-17 22:10:01.612 [INFO ] [Thread-11] [traceId=] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+2026-12-17 22:10:01.727 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Starting NotesApplication using Java 17.0.21 on DESKTOP-AU4OPIF with PID 51748 (D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes started by 18445 in D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend)
+2026-12-17 22:10:01.728 [DEBUG] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-12-17 22:10:01.728 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - The following 1 profile is active: "dev"
+2026-12-17 22:10:01.930 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-17 22:10:01.930 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-17 22:10:01.952 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 22 ms. Found 0 Redis repository interfaces.
+2026-12-17 22:10:02.030 [WARN ] [restartedMain] [traceId=] org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.kama.notes]' package. Please check your configuration.
+2026-12-17 22:10:02.118 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-17 22:10:02.119 [INFO ] [restartedMain] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:10:02.119 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 22:10:02.119 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-12-17 22:10:02.227 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 22:10:02.227 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 497 ms
+2026-12-17 22:10:02.439 [WARN ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'sqlSessionFactory' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'. Cause: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+2026-12-17 22:10:02.440 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+2026-12-17 22:10:02.450 [INFO ] [restartedMain] [traceId=] org.springframework.boot.autoconfigure.logging.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2026-12-17 22:10:02.474 [ERROR] [restartedMain] [traceId=] org.springframework.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'sqlSessionFactory' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'. Cause: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:633) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1352) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1195) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:582) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:955) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:929) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289) ~[spring-boot-2.7.18.jar:2.7.18]
+	at com.kama.notes.NotesApplication.main(NotesApplication.java:18) ~[classes/:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50) ~[spring-boot-devtools-2.7.18.jar:2.7.18]
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'. Cause: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:185) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+Caused by: org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'. Cause: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:613) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:179) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41.CGLIB$sqlSessionFactory$1(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41$$FastClassBySpringCGLIB$$337b3a9.invoke(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41.sqlSessionFactory(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+Caused by: org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'file [D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes\mapper\CategoryMapper.xml]'. Cause: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:123) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.parse(XMLMapperBuilder.java:95) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:611) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:179) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41.CGLIB$sqlSessionFactory$1(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41$$FastClassBySpringCGLIB$$337b3a9.invoke(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41.sqlSessionFactory(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+Caused by: org.apache.ibatis.builder.BuilderException: Error resolving class. Cause: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.apache.ibatis.builder.BaseBuilder.resolveClass(BaseBuilder.java:118) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLStatementBuilder.parseStatementNode(XMLStatementBuilder.java:76) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:138) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:131) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:121) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.parse(XMLMapperBuilder.java:95) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:611) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:179) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41.CGLIB$sqlSessionFactory$1(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41$$FastClassBySpringCGLIB$$337b3a9.invoke(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41.sqlSessionFactory(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+Caused by: org.apache.ibatis.type.TypeException: Could not resolve type alias 'com.kama.notes.model.entity.Category'.  Cause: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.apache.ibatis.type.TypeAliasRegistry.resolveAlias(TypeAliasRegistry.java:120) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.BaseBuilder.resolveAlias(BaseBuilder.java:149) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.BaseBuilder.resolveClass(BaseBuilder.java:116) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLStatementBuilder.parseStatementNode(XMLStatementBuilder.java:76) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:138) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:131) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:121) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.parse(XMLMapperBuilder.java:95) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:611) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:179) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41.CGLIB$sqlSessionFactory$1(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41$$FastClassBySpringCGLIB$$337b3a9.invoke(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41.sqlSessionFactory(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+Caused by: java.lang.ClassNotFoundException: Cannot find class: com.kama.notes.model.entity.Category
+	at org.apache.ibatis.io.ClassLoaderWrapper.classForName(ClassLoaderWrapper.java:196) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.io.ClassLoaderWrapper.classForName(ClassLoaderWrapper.java:89) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.io.Resources.classForName(Resources.java:261) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.type.TypeAliasRegistry.resolveAlias(TypeAliasRegistry.java:116) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.BaseBuilder.resolveAlias(BaseBuilder.java:149) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.BaseBuilder.resolveClass(BaseBuilder.java:116) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLStatementBuilder.parseStatementNode(XMLStatementBuilder.java:76) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:138) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.buildStatementFromContext(XMLMapperBuilder.java:131) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:121) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.parse(XMLMapperBuilder.java:95) ~[mybatis-3.5.7.jar:3.5.7]
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:611) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633) ~[mybatis-spring-2.0.6.jar:2.0.6]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:179) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41.CGLIB$sqlSessionFactory$1(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41$$FastClassBySpringCGLIB$$337b3a9.invoke(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$812e1c41.sqlSessionFactory(<generated>) ~[mybatis-spring-boot-autoconfigure-2.2.0.jar:2.2.0]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 24 more
+2026-12-17 22:10:06.830 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Starting NotesApplication using Java 17.0.21 on DESKTOP-AU4OPIF with PID 51748 (D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend\target\classes started by 18445 in D:\ycy-data\study\java-study\kamanotes\kamanotes-main\backend)
+2026-12-17 22:10:06.830 [DEBUG] [restartedMain] [traceId=] com.kama.notes.NotesApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-12-17 22:10:06.831 [INFO ] [restartedMain] [traceId=] com.kama.notes.NotesApplication - The following 1 profile is active: "dev"
+2026-12-17 22:10:07.182 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-17 22:10:07.183 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-17 22:10:07.232 [INFO ] [restartedMain] [traceId=] org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 49 ms. Found 0 Redis repository interfaces.
+2026-12-17 22:10:07.382 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-17 22:10:07.383 [INFO ] [restartedMain] [traceId=] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:10:07.383 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 22:10:07.384 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-12-17 22:10:07.481 [INFO ] [restartedMain] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 22:10:07.481 [INFO ] [restartedMain] [traceId=] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 649 ms
+2026-12-17 22:10:08.098 [WARN ] [restartedMain] [traceId=06b902d3-7aa6-4c49-bd87-d763edc7d6b7] org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: aeb4c149-e4f1-4dc1-b982-2a6c59bda641
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-17 22:10:08.127 [INFO ] [restartedMain] [traceId=06b902d3-7aa6-4c49-bd87-d763edc7d6b7] org.springframework.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@1b02cc0c, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@6b74edb9, org.springframework.security.web.context.SecurityContextPersistenceFilter@7461514b, org.springframework.security.web.header.HeaderWriterFilter@5ce79447, org.springframework.web.filter.CorsFilter@35c66c7c, org.springframework.security.web.authentication.logout.LogoutFilter@22aab951, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@469fce80, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@39eb112d, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4521455b, org.springframework.security.web.session.SessionManagementFilter@583d1589, org.springframework.security.web.access.ExceptionTranslationFilter@3d3b1f07, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@601200a7]
+2026-12-17 22:10:08.450 [INFO ] [restartedMain] [traceId=06b902d3-7aa6-4c49-bd87-d763edc7d6b7] org.springframework.boot.devtools.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-17 22:10:08.461 [INFO ] [restartedMain] [traceId=06b902d3-7aa6-4c49-bd87-d763edc7d6b7] org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 22:10:08.467 [INFO ] [restartedMain] [traceId=06b902d3-7aa6-4c49-bd87-d763edc7d6b7] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-12-17 22:10:08.471 [INFO ] [restartedMain] [traceId=06b902d3-7aa6-4c49-bd87-d763edc7d6b7] com.kama.notes.NotesApplication - Started NotesApplication in 1.691 seconds (JVM running for 1508.82)
+2026-12-17 22:10:08.472 [INFO ] [restartedMain] [traceId=06b902d3-7aa6-4c49-bd87-d763edc7d6b7] org.springframework.boot.devtools.autoconfigure.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-12-17 22:10:08.475 [INFO ] [restartedMain] [traceId=06b902d3-7aa6-4c49-bd87-d763edc7d6b7] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+2026-12-17 22:10:08.490 [INFO ] [restartedMain] [traceId=06b902d3-7aa6-4c49-bd87-d763edc7d6b7] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+2026-12-17 22:10:08.532 [INFO ] [restartedMain] [traceId=06b902d3-7aa6-4c49-bd87-d763edc7d6b7] com.kama.notes.task.statistic.DailyStatistics - [定时任务]统计每日数据, 插入数据成功, statistic=Statistic(id=null, loginCount=2, registerCount=2, totalRegisterCount=107, noteCount=1, submitNoteCount=1, totalNoteCount=204, date=2026-12-17)
+2026-12-17 22:10:10.114 [INFO ] [http-nio-8080-exec-1] [traceId=] org.apache.catalina.core.ContainerBase.[Tomcat-1].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-17 22:10:10.114 [INFO ] [http-nio-8080-exec-1] [traceId=] org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-17 22:10:10.115 [INFO ] [http-nio-8080-exec-1] [traceId=] org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
