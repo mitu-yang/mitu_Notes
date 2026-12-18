@@ -29,10 +29,30 @@ public class RedisKey {
 
     /**
      * 生成邮件任务队列的 Redis 键名
-     * 
+     *
      * @return 格式为 "queue:email:task" 的 Redis 键名
      */
     public static String emailTaskQueue() {
         return "queue:email:task";
+    }
+
+    /**
+     * 生成登录 token 白名单缓存键名
+     *
+     * @param token JWT token
+     * @return 格式为 "auth:token:{token}" 的 Redis 键名
+     */
+    public static String authToken(String token) {
+        return "auth:token:" + token;
+    }
+
+    /**
+     * 生成登录 token 黑名单缓存键名
+     *
+     * @param token JWT token
+     * @return 格式为 "auth:blacklist:{token}" 的 Redis 键名
+     */
+    public static String authTokenBlacklist(String token) {
+        return "auth:blacklist:" + token;
     }
 }

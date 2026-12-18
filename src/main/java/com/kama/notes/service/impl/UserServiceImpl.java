@@ -2,6 +2,7 @@ package com.kama.notes.service.impl;
 
 import com.kama.notes.annotation.NeedLogin;
 import com.kama.notes.model.base.ApiResponse;
+import com.kama.notes.model.base.EmptyVO;
 import com.kama.notes.model.base.Pagination;
 import com.kama.notes.model.dto.user.LoginRequest;
 import com.kama.notes.model.dto.user.RegisterRequest;
@@ -14,6 +15,7 @@ import com.kama.notes.model.vo.user.RegisterVO;
 import com.kama.notes.model.vo.user.LoginUserVO;
 import com.kama.notes.model.vo.user.UserVO;
 import com.kama.notes.scope.RequestScopeData;
+import com.kama.notes.service.AuthTokenService;
 import com.kama.notes.service.EmailService;
 import com.kama.notes.service.FileService;
 import com.kama.notes.service.UserService;
@@ -52,6 +54,9 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private EmailService emailService;
+
+    @Autowired
+    private AuthTokenService authTokenService;
 
 
     @Override
@@ -92,6 +97,8 @@ public class UserServiceImpl implements UserService {
             // 保存用户
             userMapper.insert(user);
             String token = jwtUtil.generateToken(user.getUserId());
+            // 将 token 写入 Redis 白名单缓存
+            authTokenService.cacheToken(token, user.getUserId());
 
             RegisterVO registerVO = new RegisterVO();
             BeanUtils.copyProperties(user, registerVO);
@@ -128,6 +135,8 @@ public class UserServiceImpl implements UserService {
 
         // 生成JWT
         String token = jwtUtil.generateToken(user.getUserId());
+        // 将 token 写入 Redis 白名单缓存
+        authTokenService.cacheToken(token, user.getUserId());
 
         LoginUserVO userVO = new LoginUserVO();
         BeanUtils.copyProperties(user, userVO);
@@ -155,9 +164,15 @@ public class UserServiceImpl implements UserService {
             }
 
             // 生成新的 JWT
+            String oldToken = requestScopeData.getToken();
             String newToken = jwtUtil.generateToken(userId);
             if (newToken == null) {
                 return ApiResponseUtil.error("系统错误");
+            }
+            // 新 token 写入白名单，旧 token 移出白名单（避免旧 token 继续有效）
+            authTokenService.cacheToken(newToken, userId);
+            if (oldToken != null && !oldToken.equals(newToken)) {
+                authTokenService.removeToken(oldToken);
             }
 
             // 映射用户信息到 VO
@@ -170,6 +185,20 @@ public class UserServiceImpl implements UserService {
         } catch (Exception e) {
             return ApiResponseUtil.error("系统错误");
         }
+    }
+
+    @Override
+    public ApiResponse<EmptyVO> logout() {
+        String token = requestScopeData.getToken();
+        if (token != null && !token.isEmpty()) {
+            try {
+                authTokenService.blacklistToken(token);
+            } catch (Exception e) {
+                log.error("退出登录时写入 Redis 黑名单失败", e);
+                return ApiResponseUtil.error("退出登录失败，请稍后重试");
+            }
+        }
+        return ApiResponseUtil.success("退出登录成功");
     }
 
     @Override

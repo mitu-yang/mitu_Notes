@@ -1,6 +1,7 @@
 package com.kama.notes.service;
 
 import com.kama.notes.model.base.ApiResponse;
+import com.kama.notes.model.base.EmptyVO;
 import com.kama.notes.model.dto.user.LoginRequest;
 import com.kama.notes.model.dto.user.RegisterRequest;
 import com.kama.notes.model.dto.user.UpdateUserRequest;
@@ -40,6 +41,13 @@ public interface UserService {
      * @return 当前登录用户的信息（基于 token 验证的自动登录）
      */
     ApiResponse<LoginUserVO> whoami();
+
+    /**
+     * 退出登录服务：将当前 token 加入黑名单并移出白名单
+     *
+     * @return 退出结果
+     */
+    ApiResponse<EmptyVO> logout();
 
     /**
      * 查询用户信息服务

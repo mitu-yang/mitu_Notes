@@ -68,4 +68,32 @@ public class JwtUtil {
     public String refreshToken(Long userId) {
         return generateToken(userId);
     }
+
+    /**
+     * 获取配置的 token 有效期（秒）
+     */
+    public long getExpirationSeconds() {
+        return expiration;
+    }
+
+    /**
+     * 获取 token 剩余有效时间（秒），用于设置 Redis 黑名单等缓存过期时间。
+     * token 无效或已过期返回 0。
+     */
+    public long getRemainingExpirationSeconds(String token) {
+        try {
+            Claims claims = Jwts.parser()
+                    .setSigningKey(secret)
+                    .parseClaimsJws(token)
+                    .getBody();
+            Date expirationDate = claims.getExpiration();
+            if (expirationDate == null) {
+                return 0;
+            }
+            long remaining = (expirationDate.getTime() - System.currentTimeMillis()) / 1000;
+            return Math.max(remaining, 0);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
 } 

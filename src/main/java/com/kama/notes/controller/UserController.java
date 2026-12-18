@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.kama.notes.model.base.ApiResponse;
+import com.kama.notes.model.base.EmptyVO;
 import com.kama.notes.model.dto.user.LoginRequest;
 import com.kama.notes.model.dto.user.RegisterRequest;
 import com.kama.notes.model.dto.user.UpdateUserRequest;
@@ -78,6 +79,17 @@ public class UserController {
     @PostMapping("/users/whoami")
     public ApiResponse<LoginUserVO> whoami() {
         return userService.whoami();
+    }
+
+    /**
+     * 退出登录接口
+     * 将当前 token 加入 Redis 黑名单，使其立即失效
+     *
+     * @return 退出结果
+     */
+    @PostMapping("/users/logout")
+    public ApiResponse<EmptyVO> logout() {
+        return userService.logout();
     }
 
     /**
